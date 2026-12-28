@@ -9,6 +9,7 @@
 - [收到 notify 后，为什么还要检查条件？](Languages/Java/并发编程/线程同步与通信.md)
 - [同名的 CSS 规则，最后哪一条生效？](Web/CSS/继承、层叠与优先级.md)
 - [关闭浏览器后，登录状态还在吗？](Web/JavaEE/Cookie%20与会话管理.md)
+- [两个事务同时修改数据，会发生什么？](Database/MySQL/事务与隔离级别.md)
 
 ## Java
 
@@ -33,9 +34,17 @@
 | JavaScript | [浏览器中的 JavaScript](Languages/JavaScript/浏览器中的%20JavaScript.md) · [变量与类型转换](Languages/JavaScript/变量与类型转换.md) · [运算符与短路求值](Languages/JavaScript/运算符与短路求值.md) · [分支与循环](Languages/JavaScript/分支与循环.md) · [数组与对象](Languages/JavaScript/数组与对象.md) · [函数与参数](Languages/JavaScript/函数与参数.md) · [作用域与声明提升](Languages/JavaScript/作用域与声明提升.md) |
 | Java Web | [Web 请求与 URL](Web/JavaEE/Web%20请求与%20URL.md) · [Tomcat 与 Web 应用部署](Web/JavaEE/Tomcat%20与%20Web%20应用部署.md) · [Servlet 映射与生命周期](Web/JavaEE/Servlet%20映射与生命周期.md) · [Servlet 请求与响应](Web/JavaEE/Servlet%20请求与响应.md) · [Cookie 与会话管理](Web/JavaEE/Cookie%20与会话管理.md) · [ServletContext 与资源加载](Web/JavaEE/ServletContext%20与资源加载.md) |
 
+## 数据存储与访问
+
+| 主题 | 笔记 |
+| --- | --- |
+| MySQL | [MySQL 连接与账户权限](Database/MySQL/MySQL%20连接与账户权限.md) · [建表与数据增删改](Database/MySQL/建表与数据增删改.md) · [单表查询与分组统计](Database/MySQL/单表查询与分组统计.md) · [表关系与主外键](Database/MySQL/表关系与主外键.md) · [多表连接与子查询](Database/MySQL/多表连接与子查询.md) · [事务与隔离级别](Database/MySQL/事务与隔离级别.md) |
+| JDBC | [JDBC 连接与查询](Database/JDBC/JDBC%20连接与查询.md) |
+| Redis | [Redis 数据类型与持久化](Database/Redis/Redis%20数据类型与持久化.md) · [Jedis 连接与连接池](Database/Redis/Jedis%20连接与连接池.md) |
+
 ## 尚按课次保存的资料
 
-[Maven](JavaBackEnd_Note/Maven/) · [MyBatis](JavaBackEnd_Note/MyBatis/) · [Redis](JavaBackEnd_Note/Redis/) · [SQL](JavaBackEnd_Note/SQL/) · [Spring](JavaBackEnd_Note/Spring/) · [SpringMVC](JavaBackEnd_Note/SpringMVC/)
+[Maven](JavaBackEnd_Note/Maven/) · [MyBatis](JavaBackEnd_Note/MyBatis/) · [Spring](JavaBackEnd_Note/Spring/) · [SpringMVC](JavaBackEnd_Note/SpringMVC/)
 
 ## 课程与版本
 

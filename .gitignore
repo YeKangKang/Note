@@ -6,12 +6,9 @@
 IntelliJ_IDEA_Shortcuts.md
 Markdown语法速查表.md
 杂项/
-# 仅跟踪共用的 Obsidian 配置
-.obsidian/*
-!.obsidian/app.json
-!.obsidian/appearance.json
-!.obsidian/core-plugins.json
-!.obsidian/graph.json
+
+# Obsidian 配置、主题和工作区状态仅保留在本地
+.obsidian/
 .trash/
 .env
 .env.*

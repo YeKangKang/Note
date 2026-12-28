@@ -7,6 +7,7 @@
 - [为什么改了形参，调用方的数组也变了？](Languages/Java/语言基础/方法与参数传递.md)
 - [两个键放进同一个桶，原来的值会被覆盖吗？](Languages/Java/集合框架/Map%20与哈希表.md)
 - [收到 notify 后，为什么还要检查条件？](Languages/Java/并发编程/线程同步与通信.md)
+- [同名的 CSS 规则，最后哪一条生效？](Web/CSS/继承、层叠与优先级.md)
 - [关闭浏览器后，登录状态还在吗？](Web/JavaEE/Cookie%20与会话管理.md)
 
 ## Java
@@ -27,11 +28,14 @@
 
 | 主题 | 笔记 |
 | --- | --- |
+| HTML | [从网址到网页](Web/HTML/从网址到网页.md) · [HTML 文档结构与语法](Web/HTML/HTML%20文档结构与语法.md) · [语义化标签与页面结构](Web/HTML/语义化标签与页面结构.md) · [图片、链接与多媒体](Web/HTML/图片、链接与多媒体.md) · [表单与控件](Web/HTML/表单与控件.md) |
+| CSS | [CSS 规则与基础选择器](Web/CSS/CSS%20规则与基础选择器.md) · [属性选择器、伪类与伪元素](Web/CSS/属性选择器、伪类与伪元素.md) · [继承、层叠与优先级](Web/CSS/继承、层叠与优先级.md) · [盒模型与边框](Web/CSS/盒模型与边框.md) · [文档流、浮动与变换](Web/CSS/文档流、浮动与变换.md) · [待办](Web/CSS/待办.md) |
+| JavaScript | [浏览器中的 JavaScript](Languages/JavaScript/浏览器中的%20JavaScript.md) · [变量与类型转换](Languages/JavaScript/变量与类型转换.md) · [运算符与短路求值](Languages/JavaScript/运算符与短路求值.md) · [分支与循环](Languages/JavaScript/分支与循环.md) · [数组与对象](Languages/JavaScript/数组与对象.md) · [函数与参数](Languages/JavaScript/函数与参数.md) · [作用域与声明提升](Languages/JavaScript/作用域与声明提升.md) |
 | Java Web | [Web 请求与 URL](Web/JavaEE/Web%20请求与%20URL.md) · [Tomcat 与 Web 应用部署](Web/JavaEE/Tomcat%20与%20Web%20应用部署.md) · [Servlet 映射与生命周期](Web/JavaEE/Servlet%20映射与生命周期.md) · [Servlet 请求与响应](Web/JavaEE/Servlet%20请求与响应.md) · [Cookie 与会话管理](Web/JavaEE/Cookie%20与会话管理.md) · [ServletContext 与资源加载](Web/JavaEE/ServletContext%20与资源加载.md) |
 
 ## 尚按课次保存的资料
 
-[Maven](JavaBackEnd_Note/Maven/) · [MyBatis](JavaBackEnd_Note/MyBatis/) · [Redis](JavaBackEnd_Note/Redis/) · [SQL](JavaBackEnd_Note/SQL/) · [Spring](JavaBackEnd_Note/Spring/) · [SpringMVC](JavaBackEnd_Note/SpringMVC/) · [CSS](JavaBackEnd_Note/Web前端/CSS/) · [HTML](JavaBackEnd_Note/Web前端/HTML/) · [JavaScript](JavaBackEnd_Note/Web前端/JavaScript/)
+[Maven](JavaBackEnd_Note/Maven/) · [MyBatis](JavaBackEnd_Note/MyBatis/) · [Redis](JavaBackEnd_Note/Redis/) · [SQL](JavaBackEnd_Note/SQL/) · [Spring](JavaBackEnd_Note/Spring/) · [SpringMVC](JavaBackEnd_Note/SpringMVC/)
 
 ## 课程与版本
 

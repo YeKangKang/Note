@@ -1,14 +1,21 @@
-# Day22 · JavaEE（Tomcat服务器、Tomcat启动、Web项目结构、IDEA配置Tomcat）
-
+---
+authors: ["Yuheng Ye", "GPT-4o", "GPT-6 (Codex)"]
+tags: ["Java", "Web", "Tomcat"]
+topics: ["端口配置", "WAR", "WEB-INF", "IDEA 部署", "应用上下文路径"]
+source: ["v1.0.0 / Day22_2"]
 ---
 
-## 1. Tomcat 服务器
+# Tomcat 与 Web 应用部署
 
-Tomcat 是一个开源的轻量级 Web 服务器，支持 JavaEE 中部分规范，如 `Servlet`、`JSP`、`EL 表达式` 等。适用于中小型系统、并发访问不高的场景，是开发调试 Java Web 项目的常用服务器。
+Tomcat 启动了，访问项目却返回 404，先核对端口、应用上下文路径和应用内路径。比如 `/shop/login` 中，若应用挂载在 `/shop`，交给应用匹配的路径就是 `/login`。
+
+## Tomcat 服务器
+
+Tomcat 是一个开源的轻量级 Web 服务器，支持 JavaEE 中部分规范，如 `Servlet`、`JSP`、`EL 表达式` 等。课程用它在本机部署和调试 Java Web 应用。
 
 > 每新建一个 Web 项目时，可复制一份 Tomcat 压缩包并解压，将解压目录配置到 IDEA 或其他 IDE 中使用。
 
-#### Tomcat 目录
+### Tomcat 目录
 
 | 目录名     | 作用说明 |
 |------------|----------|
@@ -21,30 +28,30 @@ Tomcat 是一个开源的轻量级 Web 服务器，支持 JavaEE 中部分规范
 | `temp/`    | 临时文件目录 |
 | 其他文件   | 如 `LICENSE`、`README` 为附属说明文档，可忽略 |
 
+> 版本提示见 [Tomcat 10 迁移说明](https://tomcat.apache.org/migration-10.html)。Tomcat 9 使用 `javax.servlet`，Tomcat 10 起使用 `jakarta.servlet`。示例的依赖、导入和容器版本需要匹配。
 
-## 2. Tomcat 启动
+## Tomcat 启动
 
 - Tomcat 启动方式：运行 `startup.sh`（或 `.bat`）脚本，关闭用 `shutdown.sh`
 
-- 启动后会监听以下端口（默认配置）：
+- 课程中出现的端口如下。实际监听哪些端口要看 `conf/server.xml` 和连接器是否启用。
   - `8005`：关闭端口（接收 shutdown 命令）
-  
+
   - `8080`：主 HTTP 服务端口
-  
+
   - `8009`：AJP 连接器端口（与 Apache 协作用）
-  
+
 > 若多个 Tomcat 实例绑定同一端口，将出现端口冲突错误
 
-
-## 3. Web 项目
+## Web 项目
 
 Web 项目可打包为 `.war` 文件部署到 Tomcat 的 `webapps/` 下，Tomcat 启动时会自动识别并运行该项目。
 
 开发阶段通过 IDE（如 IDEA）配置本地 Tomcat 并绑定运行配置后，可无需手动打包 `.war`，IDEA 会构建临时部署结构并挂载至虚拟目录运行。
 
-#### Web 项目标准资源结构
+### 传统项目的资源结构
 
-```
+```text
 MyWebProject/
 ├── src/                  → Java 源码目录（如 Servlet、Listener 等）
 │   └── com/example/...
@@ -64,27 +71,17 @@ MyWebProject/
   - **`WEB-INF/`：**私有资源目录，<u>**不可被客户端直接请求访问**</u>，包含：
     - `web.xml`：配置 Servlet、Filter、Listener 等
     - `classes/`：编译生成的 `.class` 文件
-    - `lib/`：第三方依赖（若未使用 Maven）
-
+    - `lib/`：需要随应用部署的依赖，使用 Maven 时通常由打包插件放入
 
 > 现代 Maven Web 项目采用标准目录结构，**`web/` 被规范为 `src/main/webapp/`**，其中包含 `WEB-INF/web.xml` 等配置文件。**项目源码和资源也被明确划分为 `main` 和 `test` 两个部分**，确保构建过程清晰、规范。
 
+## IDEA 中配置 Tomcat
 
-## 4. IDEA 中配置 Tomcat
+以课上配置了构建步骤的本地 Tomcat 为例，点击 Run 后的流程如下。
 
-配置本地 Tomcat 后，点击 Run 时 IDEA 会：
-
-1. **将项目打包为标准的 Web 应用结构**（含 `WEB-INF` 等），并放入Maven 管理的 `target/` 目录（或自定义输出目录）
+1. **将项目打包为标准的 Web 应用结构**（含 `WEB-INF` 等），并放入 Maven 管理的 `target/` 目录（或自定义输出目录）
 2. 将此结构映射为 Tomcat 的虚拟部署目录（Application Context）
 
-> IDEA 中配置 Tomcat 后，**每一次运行项目会自动将代码构建为临时部署结构**，映射为虚拟路径挂载至 Tomcat 中，方便快速调试而无需手动打包。
+> 核对运行配置中的 Application Context。例如端口为 `8080`、应用路径为 `/shop`，可从 `http://localhost:8080/shop/` 开始检查。
 
-## ✅ 总结
-
-- Tomcat 是轻量级 Java Web 服务器，支持部分 JavaEE 规范（如 Servlet、JSP、EL 表达式）
-- 启动 Tomcat 后会占用默认端口：`8005`（关闭）、`8080`（HTTP）、`8009`（AJP）
-- Web 项目可打包为 `.war` 部署到 `webapps/`，也可通过 IDEA 配置本地 Tomcat 实现临时调试运行
-- 标准 Web 项目结构包括 `src`（源码）与 `web/`（部署根目录），内部包含静态资源与 `WEB-INF` 私有目录
-- `WEB-INF` 下包含 `web.xml` 配置文件、`classes` 编译目录与 `lib` 第三方依赖（非 Maven 时使用）
-- 现代 Maven 项目结构中，`web/` 被替换为 `src/main/webapp/`，含义一致，结构不同
-- IDEA 启动调试项目时会将项目构建为部署结构，放入 `target/`，无需手动打包 `.war` 即可运行
+**相关笔记**　[Web 请求与 URL](Web%20请求与%20URL.md) · [Servlet 映射与生命周期](Servlet%20映射与生命周期.md) · [ServletContext 与资源加载](ServletContext%20与资源加载.md)

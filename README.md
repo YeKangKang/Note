@@ -1,16 +1,15 @@
 # 学习笔记
 
-按主题查阅 Java 笔记，也可以从下面的例子直接进入。课程从 2025 年 5 月开始记录，初稿由 Yuheng Ye 编写，GPT-4o 协助整理。Java 部分由 GPT-6 (Codex) 按主题重组。
+每篇开头的 `topics` 列出知识点，`source` 标记原课次。部分示例是方法片段、伪代码或反例，请结合上下文阅读。
 
 ## 从问题开始
 
 - [为什么改了形参，调用方的数组也变了？](Languages/Java/语言基础/方法与参数传递.md)
 - [两个键放进同一个桶，原来的值会被覆盖吗？](Languages/Java/集合框架/Map%20与哈希表.md)
 - [收到 notify 后，为什么还要检查条件？](Languages/Java/并发编程/线程同步与通信.md)
+- [关闭浏览器后，登录状态还在吗？](Web/JavaEE/Cookie%20与会话管理.md)
 
 ## Java
-
-每篇开头的 `topics` 列出知识点，`source` 标记原课次。部分示例是方法片段、伪代码或反例，请结合上下文阅读。
 
 | 主题 | 笔记 |
 | --- | --- |
@@ -24,13 +23,20 @@
 | 网络编程 | [TCP 与 Socket 通信](Languages/Java/网络编程/TCP%20与%20Socket%20通信.md) |
 | JVM | [JVM 栈与堆](Languages/Java/JVM/JVM%20栈与堆.md) |
 
-## 其他课程资料
+## 浏览器与 Web 应用
 
-以下课程仍按原来的学习顺序保存。
+| 主题 | 笔记 |
+| --- | --- |
+| Java Web | [Web 请求与 URL](Web/JavaEE/Web%20请求与%20URL.md) · [Tomcat 与 Web 应用部署](Web/JavaEE/Tomcat%20与%20Web%20应用部署.md) · [Servlet 映射与生命周期](Web/JavaEE/Servlet%20映射与生命周期.md) · [Servlet 请求与响应](Web/JavaEE/Servlet%20请求与响应.md) · [Cookie 与会话管理](Web/JavaEE/Cookie%20与会话管理.md) · [ServletContext 与资源加载](Web/JavaEE/ServletContext%20与资源加载.md) |
 
-- Day 12–21　[HTML](JavaBackEnd_Note/Web前端/HTML/) · [CSS](JavaBackEnd_Note/Web前端/CSS/) · [JavaScript](JavaBackEnd_Note/Web前端/JavaScript/)
-- Day 22–27　[JavaEE](JavaBackEnd_Note/JavaEE/) · [MySQL 与 JDBC](JavaBackEnd_Note/SQL/)
-- Day 28–30　[Maven](JavaBackEnd_Note/Maven/) · [Redis](JavaBackEnd_Note/Redis/) · [MyBatis](JavaBackEnd_Note/MyBatis/)
-- Day 31–35　[Spring](JavaBackEnd_Note/Spring/) · [Spring MVC](JavaBackEnd_Note/SpringMVC/)
+## 尚按课次保存的资料
 
-[课程封面](JavaBackEnd_Note/00_封面.md) · [重组前的完整目录](https://github.com/YeKangKang/Note/tree/53a4c6d09adff3c4e455804c1f880bbb12e518db/JavaBackEnd_Note)
+[Maven](JavaBackEnd_Note/Maven/) · [MyBatis](JavaBackEnd_Note/MyBatis/) · [Redis](JavaBackEnd_Note/Redis/) · [SQL](JavaBackEnd_Note/SQL/) · [Spring](JavaBackEnd_Note/Spring/) · [SpringMVC](JavaBackEnd_Note/SpringMVC/) · [CSS](JavaBackEnd_Note/Web前端/CSS/) · [HTML](JavaBackEnd_Note/Web前端/HTML/) · [JavaScript](JavaBackEnd_Note/Web前端/JavaScript/)
+
+## 课程与版本
+
+Yuheng Ye 从 2025 年 5 月开始记录这套 Java 后端基础课程，GPT-4o 协助整理初稿，GPT-6 (Codex) 按知识主题重组。最初的目标是用三个月系统学习 Java，为求职做准备。
+
+笔记以代码示例为主，便于查阅、复习和准备面试。可在 Obsidian 或 Typora 中用大纲和关键词定位内容，也可以导出为 PDF。第一课的编译流程、JDK 与 JRE 见 [从源码到运行](Languages/Java/语言基础/从源码到运行.md)，数据类型和进制见 [变量、类型与运算符](Languages/Java/语言基础/变量、类型与运算符.md)。
+
+[按原课次阅读](https://github.com/YeKangKang/Note/tree/v1.0.0/JavaBackEnd_Note) · [下载 v1.0.0](https://github.com/YeKangKang/Note/releases/tag/v1.0.0)

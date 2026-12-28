@@ -1,25 +1,19 @@
-# Day23 · JavaEE（Servlet实现类、HttpServletRequest、HttpServletResponse）
-
+---
+authors: ["Yuheng Ye", "GPT-4o", "GPT-6 (Codex)"]
+tags: ["Java", "Web", "Servlet", "HTTP"]
+topics: ["请求参数", "请求头", "响应编码", "重定向", "文件下载"]
+source: ["v1.0.0 / Day23_2"]
 ---
 
-## 1. Servlet 实现类
+# Servlet 请求与响应
 
-在实际开发中，自定义 `Servlet` 实现类通常继承 `HttpServlet`，仅重写需要的方法即可，避免实现 `Servlet` 接口的全部方法。
+同一张表单里，用户名通常只有一个值，勾选的兴趣可能有多个值。读取时先选对参数方法，写回时再根据内容选择字符流或字节流。
 
-### 常用方法
-
-| 方法         | 说明                   |
-|--------------|------------------------|
-| `doGet()`    | 处理 GET 请求（查询、页面加载） |
-| `doPost()`   | 处理 POST 请求（表单提交）     |
-
----
-
-## 2. `HttpServletRequest` · 客户端请求对象
+## `HttpServletRequest` · 客户端请求对象
 
 `HttpServletRequest` 是服务器在调用 `doGet()` 或 `doPost()` 方法时自动传入的参数对象，**内部封装了客户端请求的全部信息**，如：路径、请求参数、请求头、请求方式、IP 等。
 
-### 2.1 获取请求参数
+### 获取请求参数
 
 | 方法                            | 返回类型                   | 用途                     |
 |---------------------------------|----------------------------|--------------------------|
@@ -27,7 +21,9 @@
 | **`getParameterValues(String)`** | `String[]`                | 获取多值字段（如复选框） |
 | **`getParameterMap()`**        | `Map<String, String[]>`   | 获取所有参数             |
 
-**示例：获取请求参数**
+**读取表单参数**
+
+在首次读取请求体参数前设置编码。复选框未提交时，`getParameterValues` 可能返回 `null`。
 
 ```java
 // 设置字符集防止乱码
@@ -41,25 +37,21 @@ String[] hobbies = req.getParameterValues("hobby");
 Map<String, String[]> paramMap = req.getParameterMap();
 ```
 
----
-
-### 2.2 获取请求信息
+### 获取请求信息
 
 | 方法                    | 说明                       |
 | ----------------------- | -------------------------- |
 | **`getRequestURI()`**   | 获取 URI 路径部分 `/xx/yy` |
-| **`getRequestURL()`**   | 获取完整 URL               |
+| **`getRequestURL()`**   | 获取请求 URL（不含查询字符串）               |
 | **`getMethod()`**       | 获取请求方式（GET/POST）   |
 | **`getHeader(String)`** | 获取指定请求头             |
-| **`getRemoteAddr()`**   | 获取客户端 IP 地址         |
+| **`getRemoteAddr()`**   | 获取连接对端的 IP，经过代理时可能是代理地址         |
 
----
-
-## 3. `HttpServletResponse` · 服务器响应对象
+## `HttpServletResponse` · 服务器响应对象
 
 用于设置响应数据、状态码、跳转等信息，由服务器自动传入。
 
-### 3.1 设置响应头
+### 设置响应头
 
 | 方法                             | 说明                             |
 |----------------------------------|----------------------------------|
@@ -71,9 +63,7 @@ Map<String, String[]> paramMap = req.getParameterMap();
 
 > 推荐使用 **`setContentType("text/html;charset=utf-8")`** 统一设置响应类型与编码。
 
----
-
-### 3.2 输出内容（文本 / 字节流）
+### 输出内容（文本 / 字节流）
 
 | 方法                   | 用途                 |
 |------------------------|----------------------|
@@ -82,7 +72,9 @@ Map<String, String[]> paramMap = req.getParameterMap();
 
 > 在同一个请求处理方法中，`getWriter()` 和 `getOutputStream()` 互斥，**只能调用其中一个**。
 
-**示例：设置中文响应防乱码**
+**设置中文响应编码**
+
+下面两段写法分别演示。应在获取 `Writer` 之前设置字符编码，按需选用其中一种。
 
 ```java
 // 推荐方式：一行设置 MIME 类型 + 编码
@@ -95,16 +87,16 @@ response.setHeader("content-type", "text/html;charset=utf-8");
 response.getWriter().write("中文测试");
 ```
 
----
-
-### 3.3 状态码 & 重定向
+### 状态码 & 重定向
 
 | 方法                       | 用途                           |
 | -------------------------- | ------------------------------ |
 | **`setStatus(int)`**       | 设置状态码（如 200、302）      |
 | **`sendRedirect(String)`** | 临时重定向，浏览器重新发起请求 |
 
-**示例：重定向请求**
+**重定向请求**
+
+下面两段分别演示。`sendRedirect` 会提交响应，手写 302 和 `Location` 只展示客户端可见的关键字段。
 
 ```java
 // 浏览器将自动重新请求指定路径
@@ -115,9 +107,9 @@ res.setStatus(302);
 res.setHeader("Location", "/demo1/getImg");
 ```
 
----
+## 文件下载（课堂片段）
 
-## 4. 综合示例：下载文件
+> 此例只演示读写流程。实际下载接口应按有权限访问的文件标识查找资源，避免将请求参数直接用作文件路径和响应头。还需处理路径为空、文件不存在和读取异常，并确保输入流关闭。
 
 ```java
 // 1. 获取请求参数中文件名
@@ -144,11 +136,4 @@ os.close();
 bis.close();
 ```
 
----
-
-## ✅ 总结
-
-- `HttpServletRequest` 封装请求所有信息：参数、路径、请求方式、请求头
-- `HttpServletResponse` 用于构造响应结果，包括设置响应头、编码、状态码、内容输出
-- 实际开发中可根据业务场景灵活使用 `getWriter()` 或 `getOutputStream()`，设置合理的 `Content-Type` 避免乱码
-- 下载/重定向等行为依赖正确设置响应头字段，建议遵循标准方式处理
+**相关笔记**　[Servlet 映射与生命周期](Servlet%20映射与生命周期.md) · [Cookie 与会话管理](Cookie%20与会话管理.md) · [Web 请求与 URL](Web%20请求与%20URL.md)

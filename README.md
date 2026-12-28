@@ -10,6 +10,7 @@
 - [同名的 CSS 规则，最后哪一条生效？](Web/CSS/继承、层叠与优先级.md)
 - [关闭浏览器后，登录状态还在吗？](Web/JavaEE/Cookie%20与会话管理.md)
 - [两个事务同时修改数据，会发生什么？](Database/MySQL/事务与隔离级别.md)
+- [Maven 从哪里找到项目依赖？](Tools/Maven/Maven%20依赖与仓库.md)
 
 ## Java
 
@@ -42,9 +43,15 @@
 | JDBC | [JDBC 连接与查询](Database/JDBC/JDBC%20连接与查询.md) |
 | Redis | [Redis 数据类型与持久化](Database/Redis/Redis%20数据类型与持久化.md) · [Jedis 连接与连接池](Database/Redis/Jedis%20连接与连接池.md) |
 
+## 构建工具
+
+| 主题 | 笔记 |
+| --- | --- |
+| Maven | [Maven 项目结构与 POM](Tools/Maven/Maven%20项目结构与%20POM.md) · [Maven 依赖与仓库](Tools/Maven/Maven%20依赖与仓库.md) · [Maven 生命周期与插件](Tools/Maven/Maven%20生命周期与插件.md) |
+
 ## 尚按课次保存的资料
 
-[Maven](JavaBackEnd_Note/Maven/) · [MyBatis](JavaBackEnd_Note/MyBatis/) · [Spring](JavaBackEnd_Note/Spring/) · [SpringMVC](JavaBackEnd_Note/SpringMVC/)
+[MyBatis](JavaBackEnd_Note/MyBatis/) · [Spring](JavaBackEnd_Note/Spring/) · [SpringMVC](JavaBackEnd_Note/SpringMVC/)
 
 ## 课程与版本
 

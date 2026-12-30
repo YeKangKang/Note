@@ -90,4 +90,4 @@ mvn archetype:generate \
 
 > 下方是带参数注释的示意命令。在 Bash 或 zsh 中执行前，删除每行末尾的注释和空白，让续行反斜杠紧挨换行符。
 
-**相关笔记**　[Maven 依赖与仓库](Maven%20依赖与仓库.md) · [Maven 生命周期与插件](Maven%20生命周期与插件.md) · [Java · 从源码到运行](../../Languages/Java/语言基础/从源码到运行.md)
+**相关笔记**　[Maven 依赖与仓库](Maven%20依赖与仓库.md) · [Maven 生命周期与插件](Maven%20生命周期与插件.md) · [Java · 从源码到运行](../../Java/语言基础/从源码到运行.md)
